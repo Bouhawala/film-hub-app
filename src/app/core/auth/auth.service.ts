@@ -1,0 +1,50 @@
+import { HttpClient } from "@angular/common/http";
+import { inject, Injectable } from "@angular/core";
+import { Router } from "@angular/router";
+import { map, Observable, tap } from "rxjs";
+import { TokenService } from "./token.service";
+import { environment } from "../../../environments/environment";
+import { FavoriteService } from "./favorite.service";
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+
+  private readonly apiUrl = `${environment.apiUrl}/auth`;
+  private readonly http = inject(HttpClient);
+  private readonly tokenService = inject(TokenService);
+  private readonly favoriteService = inject(FavoriteService);
+  private readonly router = inject(Router);
+
+  login(username: string, password: string): Observable<void> {
+    return this.http.post<{ token: string }>(`${this.apiUrl}/login`, { username, password })
+      .pipe(
+        tap(response => {
+          this.tokenService.setToken(response.token);
+          this.router.navigate(['/films']);
+        }),
+        map(() => void 0)
+      );
+  }
+
+  register(username: string, password: string, email?: string): Observable<void> {
+    return this.http.post<{ token: string }>(`${this.apiUrl}/register`, { username, password, email })
+      .pipe(
+        tap(response => {
+          this.tokenService.setToken(response.token);
+          this.router.navigate(['/films']);
+        }),
+        map(() => void 0)
+      );
+  }
+
+  logout(): void {
+    this.tokenService.clearToken();
+    this.favoriteService.clearFavorites();
+    this.router.navigate(['/films']);
+  }
+  isAuthenticated(): boolean {
+    return this.tokenService.hasToken();
+  }
+}

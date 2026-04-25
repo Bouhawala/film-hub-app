@@ -3,7 +3,7 @@ import { inject, Injectable } from "@angular/core";
 import { Router } from "@angular/router";
 import { map, Observable, tap } from "rxjs";
 import { TokenService } from "./token.service";
-import { environment } from "../../../environments/environment";
+import { environment } from "../../../environments/environment.development";
 import { FavoriteService } from "./favorite.service";
 
 @Injectable({

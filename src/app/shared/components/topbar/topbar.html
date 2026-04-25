@@ -1,1 +1,25 @@
-<p>topbar works!</p>
+<mat-toolbar color="primary">
+  <span class="logo" routerLink="/films">🎬 FilmHub</span>
+
+  <span class="spacer"></span>
+
+  @if (!isAuthenticated()) {
+    <button mat-button routerLink="/login">Sign In</button>
+    <button mat-raised-button routerLink="/register">Sign Up</button>
+  } @else {
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item routerLink="/settings">
+        <mat-icon>settings</mat-icon>
+        Settings
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Sign Out
+      </button>
+    </mat-menu>
+  }
+</mat-toolbar>

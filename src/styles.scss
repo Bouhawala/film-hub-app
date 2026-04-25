@@ -1,1 +1,67 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--mat-app-background-color);
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+  padding: 2rem;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+.mat-mdc-snack-bar-container {
+  &.success-snackbar {
+    --mdc-snackbar-container-color: #4caf50;
+  }
+  &.error-snackbar {
+    --mdc-snackbar-container-color: #f44336;
+  }
+}
+
+.mat-mdc-raised-button, .mat-mdc-button {
+  border-radius: 24px !important;
+}
+
+.mat-mdc-raised-button {
+  &.mat-primary {
+    background-color: #0288d1 !important;
+    color: white !important;
+  }
+}
+
+.mat-mdc-card {
+  border-radius: 16px !important;
+}
+
+.mat-mdc-form-field {
+  .mdc-text-field--outlined {
+    --mdc-outlined-text-field-outline-color: rgba(0, 0, 0, 0.2);
+    --mdc-outlined-text-field-hover-outline-color: rgba(0, 0, 0, 0.4);
+  }
+}

@@ -1,0 +1,25 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 128px);
+
+  .login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 1rem;
+    background-color: #f5f5f5 !important;
+    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.15) !important;
+    border-radius: 16px !important;
+  }
+
+  .full-width {
+  width: 100%;
+  margin-bottom: 2.5rem;
+  height: 3rem; // relative to font size
+  }
+}
+
+mat-card-header {
+  margin-bottom: 1rem;
+}

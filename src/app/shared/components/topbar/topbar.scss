@@ -1,0 +1,33 @@
+mat-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  background-color: #0288d1 !important;
+  color: white !important;
+
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  .spacer {
+    flex: 1;
+  }
+}
+
+button[mat-button] {
+  color: white !important;
+}
+
+button[mat-raised-button] {
+  background-color: white !important;
+  color: #0288d1 !important;
+  margin-left: 0.5rem;
+}

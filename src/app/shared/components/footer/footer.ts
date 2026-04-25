@@ -1,9 +1,20 @@
-import { Component } from '@angular/core';
+import { HttpClient } from "@angular/common/http";
+import { Component, inject, signal } from "@angular/core";
+import { environment } from "../../../../environments/environment.development";
 
 @Component({
   selector: 'app-footer',
   imports: [],
   templateUrl: './footer.html',
-  styleUrl: './footer.scss',
+  styleUrl: './footer.scss'
 })
-export class Footer {}
+export class Footer {
+
+  private readonly http = inject(HttpClient);
+  protected readonly version = signal('');
+
+  constructor() {
+    this.http.get<any>(`${environment.apiUrl}/actuator/info`)
+      .subscribe(info => this.version.set(info.app.version));
+  }
+}

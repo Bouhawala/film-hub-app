@@ -1,0 +1,53 @@
+{
+  "AUTH": {
+    "SIGN_IN": "Se connecter",
+    "SIGN_UP": "S'inscrire",
+    "USERNAME": "Nom d'utilisateur",
+    "PASSWORD": "Mot de passe",
+    "EMAIL": "Email",
+    "NEW_PASSWORD": "Nouveau mot de passe",
+    "WELCOME_BACK": "Bon retour sur FilmHub",
+    "JOIN_TODAY": "Rejoignez FilmHub aujourd'hui",
+    "NO_ACCOUNT": "Pas de compte ?",
+    "ALREADY_ACCOUNT": "Déjà un compte ?",
+    "USERNAME_REQUIRED": "Nom d'utilisateur requis",
+    "EMAIL_REQUIRED": "Email requis",
+    "EMAIL_INVALID": "Format d'email invalide",
+    "PASSWORD_REQUIRED": "Mot de passe requis",
+    "PASSWORD_MIN_LENGTH": "Le mot de passe doit contenir au moins 8 caractères",
+    "UNEXPECTED_ERROR": "Une erreur inattendue s'est produite"
+  },
+  "FILMS": {
+    "SEARCH": "Rechercher des films",
+    "SEARCH_PLACEHOLDER": "Rechercher par titre...",
+    "MIN_VOTE": "Note minimale",
+    "FAVORITES": "Favoris",
+    "ALL_FILMS": "Tous les films",
+    "NO_RESULTS": "Aucun résultat trouvé",
+    "SIGN_IN_TO_FAVORITE": "Connectez-vous pour gérer vos favoris",
+    "RELEASE_YEAR": "Année de sortie",
+    "BACK_TO_FILMS": "Retour aux films",
+    "ORIGINAL_TITLE": "Titre original",
+    "FAILED_TO_LOAD": "Impossible de charger les films",
+    "FAILED_TO_LOAD_FILM": "Impossible de charger le film"
+  },
+  "SETTINGS": {
+    "TITLE": "Paramètres",
+    "SUBTITLE": "Mettre à jour votre profil",
+    "SAVE": "Sauvegarder",
+    "SUCCESS": "Profil mis à jour avec succès!"
+  },
+  "TOPBAR": {
+    "SIGN_IN": "Se connecter",
+    "SIGN_UP": "S'inscrire",
+    "SETTINGS": "Paramètres",
+    "SIGN_OUT": "Se déconnecter"
+  },
+  "FOOTER": {
+    "POWERED_BY": "Propulsé par FilmHub"
+  },
+  "COMMON": {
+    "ALL": "Tous",
+    "CLOSE": "Fermer"
+  }
+}

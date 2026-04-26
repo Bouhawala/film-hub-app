@@ -1,1 +1,58 @@
-<p>film-details works!</p>
+<div class="film-details">
+
+  @if (isLoading()) {
+    <div class="loading">
+      <mat-spinner />
+    </div>
+  } @else if (errorMessage()) {
+    <div class="error">
+      <mat-icon>error</mat-icon>
+      <p>{{ errorMessage() }}</p>
+      <button mat-raised-button color="primary" (click)="goBack()">
+        {{ 'FILMS.BACK_TO_FILMS' | translate }}
+      </button>
+    </div>
+  } @else if (film()) {
+    <div class="film-content">
+
+      <div class="film-header">
+        <button mat-icon-button (click)="goBack()">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h1>{{ film()!.title }}</h1>
+        <button mat-icon-button (click)="toggleFavorite()">
+          <mat-icon [color]="isFavorite() ? 'warn' : ''">
+            {{ isFavorite() ? 'favorite' : 'favorite_border' }}
+          </mat-icon>
+        </button>
+      </div>
+
+      <mat-card class="film-card">
+        <mat-card-content>
+
+          <div class="film-meta">
+            <mat-chip>
+              <mat-icon matChipAvatar>star</mat-icon>
+              {{ film()!.voteAverage | number:'1.1-1' }} ({{ film()!.voteCount }} votes)
+            </mat-chip>
+            <mat-chip>
+              <mat-icon matChipAvatar>calendar_today</mat-icon>
+              {{ film()!.releaseDate }}
+            </mat-chip>
+            <mat-chip>
+              <mat-icon matChipAvatar>language</mat-icon>
+              {{ film()!.originalLanguage | uppercase }}
+            </mat-chip>
+          </div>
+
+          @if (film()!.originalTitle !== film()!.title) {
+            <p class="original-title">{{ 'FILMS.ORIGINAL_TITLE' | translate }}: {{ film()!.originalTitle }}</p>
+          }
+
+          <p class="overview">{{ film()!.overview }}</p>
+
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+</div>

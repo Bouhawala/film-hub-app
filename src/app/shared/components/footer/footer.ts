@@ -1,10 +1,11 @@
 import { HttpClient } from "@angular/common/http";
 import { Component, inject, signal } from "@angular/core";
 import { environment } from "../../../../environments/environment.development";
+import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
   selector: 'app-footer',
-  imports: [],
+  imports: [TranslateModule],
   templateUrl: './footer.html',
   styleUrl: './footer.scss'
 })

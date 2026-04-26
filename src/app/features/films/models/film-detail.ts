@@ -1,4 +1,4 @@
-export interface FilmDetails {
+export interface FilmDetail {
   id: number;
   title: string;
   originalTitle: string;

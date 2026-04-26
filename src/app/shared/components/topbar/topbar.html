@@ -3,9 +3,13 @@
 
   <span class="spacer"></span>
 
+  <button mat-icon-button (click)="toggleTheme()">
+    <mat-icon>{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
   @if (!isAuthenticated()) {
-    <button mat-button routerLink="/login">Sign In</button>
-    <button mat-raised-button routerLink="/register">Sign Up</button>
+    <button mat-button routerLink="/register">{{ 'TOPBAR.SIGN_UP' | translate }}</button>
+    <button mat-raised-button routerLink="/login">{{ 'TOPBAR.SIGN_IN' | translate }}</button>
   } @else {
     <button mat-icon-button [matMenuTriggerFor]="menu">
       <mat-icon>account_circle</mat-icon>
@@ -14,12 +18,25 @@
     <mat-menu #menu="matMenu">
       <button mat-menu-item routerLink="/settings">
         <mat-icon>settings</mat-icon>
-        Settings
+        {{ 'TOPBAR.SETTINGS' | translate }}
       </button>
       <button mat-menu-item (click)="logout()">
         <mat-icon>logout</mat-icon>
-        Sign Out
+        {{ 'TOPBAR.SIGN_OUT' | translate }}
       </button>
     </mat-menu>
   }
+  
+  <button mat-button [matMenuTriggerFor]="langMenu">
+    <span [innerHTML]="getCurrentLangFlag()" style="width:1rem; display:inline-block"></span>
+  </button>
+
+  <mat-menu #langMenu="matMenu">
+    @for (lang of languages; track lang.code) {
+      <button mat-menu-item (click)="switchLanguage(lang.code)">
+        <span [innerHTML]="lang.flag" style="width:24px;display:inline-block"></span>
+        {{ lang.label }}
+      </button>
+    }
+  </mat-menu>
 </mat-toolbar>

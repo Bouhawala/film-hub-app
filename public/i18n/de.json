@@ -1,0 +1,53 @@
+{
+  "AUTH": {
+    "SIGN_IN": "Anmelden",
+    "SIGN_UP": "Registrieren",
+    "USERNAME": "Benutzername",
+    "PASSWORD": "Passwort",
+    "EMAIL": "E-Mail",
+    "NEW_PASSWORD": "Neues Passwort",
+    "WELCOME_BACK": "Willkommen zurück bei FilmHub",
+    "JOIN_TODAY": "Treten Sie FilmHub heute bei",
+    "NO_ACCOUNT": "Noch kein Konto?",
+    "ALREADY_ACCOUNT": "Bereits ein Konto?",
+    "USERNAME_REQUIRED": "Benutzername ist erforderlich",
+    "EMAIL_REQUIRED": "E-Mail ist erforderlich",
+    "EMAIL_INVALID": "Ungültiges E-Mail-Format",
+    "PASSWORD_REQUIRED": "Passwort ist erforderlich",
+    "PASSWORD_MIN_LENGTH": "Das Passwort muss mindestens 8 Zeichen lang sein",
+    "UNEXPECTED_ERROR": "Ein unerwarteter Fehler ist aufgetreten"
+  },
+  "FILMS": {
+    "SEARCH": "Filme suchen",
+    "SEARCH_PLACEHOLDER": "Nach Titel suchen...",
+    "MIN_VOTE": "Mindestbewertung",
+    "FAVORITES": "Favoriten",
+    "ALL_FILMS": "Alle Filme",
+    "NO_RESULTS": "Keine Ergebnisse gefunden",
+    "SIGN_IN_TO_FAVORITE": "Melden Sie sich an, um Favoriten zu verwalten",
+    "RELEASE_YEAR": "Erscheinungsjahr",
+    "BACK_TO_FILMS": "Zurück zu den Filmen",
+    "ORIGINAL_TITLE": "Originaltitel",
+    "FAILED_TO_LOAD": "Filme konnten nicht geladen werden",
+    "FAILED_TO_LOAD_FILM": "Film konnte nicht geladen werden"
+  },
+  "SETTINGS": {
+    "TITLE": "Einstellungen",
+    "SUBTITLE": "Profil aktualisieren",
+    "SAVE": "Speichern",
+    "SUCCESS": "Profil erfolgreich aktualisiert!"
+  },
+  "TOPBAR": {
+    "SIGN_IN": "Anmelden",
+    "SIGN_UP": "Registrieren",
+    "SETTINGS": "Einstellungen",
+    "SIGN_OUT": "Abmelden"
+  },
+  "FOOTER": {
+    "POWERED_BY": "Unterstützt von FilmHub"
+  },
+  "COMMON": {
+    "ALL": "Alle",
+    "CLOSE": "Schließen"
+  }
+}

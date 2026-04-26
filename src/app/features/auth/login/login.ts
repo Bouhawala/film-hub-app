@@ -7,6 +7,8 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
 import { AuthService } from "../../../core/auth/auth.service";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
+import { TranslateModule } from '@ngx-translate/core';
+import { Router } from "@angular/router";
 
 @Component({
   selector: 'app-login',
@@ -17,13 +19,15 @@ import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
     MatInputModule,
     MatButtonModule,
     MatIconModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    TranslateModule
   ],
   templateUrl: './login.html',
   styleUrl: './login.scss'
 })
 export class Login {
-
+  
+  private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
 
   protected readonly loginForm = new FormGroup({
@@ -50,5 +54,9 @@ export class Login {
         this.errorMessage.set(err.error?.message ?? 'An unexpected error occurred');
       }
     });
+  }
+
+  protected navigateToRegister(): void {
+    this.router.navigate(['/register']);
   }
 }

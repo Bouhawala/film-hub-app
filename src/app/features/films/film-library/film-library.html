@@ -1,1 +1,98 @@
-<p>film-library works!</p>
+<div class="film-library">
+
+  <div class="filters">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'FILMS.SEARCH' | translate }}</mat-label>
+      <input matInput [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event); applyFilters()"
+        [placeholder]="'FILMS.SEARCH_PLACEHOLDER' | translate" />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'FILMS.MIN_VOTE' | translate }}</mat-label>
+      <mat-select [ngModel]="minVoteAverage()" (ngModelChange)="minVoteAverage.set($event); applyFilters()">
+        <mat-option [value]="0">{{ 'COMMON.ALL' | translate }}</mat-option>
+        <mat-option [value]="5">5+</mat-option>
+        <mat-option [value]="6">6+</mat-option>
+        <mat-option [value]="7">7+</mat-option>
+        <mat-option [value]="8">8+</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+    <mat-label>{{ 'FILMS.RELEASE_YEAR' | translate }}</mat-label>
+    <mat-select [ngModel]="releaseYear()" 
+        (ngModelChange)="releaseYear.set($event); applyFilters()">
+        <mat-option [value]="0">{{ 'COMMON.ALL' | translate }}</mat-option>
+        @for (year of availableYears(); track year) {
+        <mat-option [value]="year">{{ year }}</mat-option>
+        }
+    </mat-select>
+    </mat-form-field>
+
+    @if (showFavoritesOnly()) {
+    <button mat-raised-button color="primary" class="favorites-btn"
+        (click)="showFavoritesOnly.set(false); applyFilters()">
+        <mat-icon>favorite</mat-icon>
+        {{ 'FILMS.FAVORITES' | translate }}
+    </button>
+    } @else {
+    <button mat-stroked-button class="favorites-btn"
+        (click)="showFavoritesOnly.set(true); applyFilters()">
+        <mat-icon>favorite</mat-icon>
+        {{ 'FILMS.FAVORITES' | translate }}
+    </button>
+    }
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading">
+      <mat-spinner />
+    </div>
+  } @else if (errorMessage()) {
+    <div class="error">
+      <mat-icon>error</mat-icon>
+      <p>{{ errorMessage() }}</p>
+    </div>
+  } @else if (filteredFilms().length === 0) {
+    <div class="empty">
+      <mat-icon>movie_filter</mat-icon>
+      <p>{{ 'FILMS.NO_RESULTS' | translate }}</p>
+    </div>
+  } @else {
+    <div class="films-grid">
+      @for (film of filteredFilms(); track film.id) {
+        <mat-card class="film-card" (click)="navigateToDetails(film.id)">
+          <mat-card-header>
+            <mat-card-title>{{ film.title }}</mat-card-title>
+            <mat-card-subtitle>{{ film.releaseDate }}</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <div class="film-rating">
+              <mat-icon>star</mat-icon>
+              <span>{{ film.voteAverage | number:'1.1-1' }}</span>
+            </div>
+          </mat-card-content>
+
+          <mat-card-actions>
+            @if (isAuthenticated()) {
+              <button mat-icon-button (click)="toggleFavorite(film, $event)">
+                <mat-icon [color]="isFavorite(film.id) ? 'warn' : ''">
+                  {{ isFavorite(film.id) ? 'favorite' : 'favorite_border' }}
+                </mat-icon>
+              </button>
+            } @else {
+              <button mat-icon-button
+                [matTooltip]="'FILMS.SIGN_IN_TO_FAVORITE' | translate"
+                (click)="$event.stopPropagation()">
+                <mat-icon>favorite_border</mat-icon>
+              </button>
+            }
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  }
+</div>

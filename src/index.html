@@ -13,6 +13,10 @@
       rel="stylesheet"
     />
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <script>
+      const theme = localStorage.getItem('theme') || 'light';
+      document.documentElement.classList.add(theme === 'dark' ? 'dark-theme' : '');
+    </script>
   </head>
   <body>
     <app-root></app-root>

@@ -1,0 +1,46 @@
+.card-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 8rem);
+
+  .card {
+    width: 100%;
+    max-width: 26rem;
+    padding: 1rem;
+    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.15) !important;
+    border-radius: 1rem !important;
+
+    mat-card-header {
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    mat-card-actions {
+      display: flex;
+      justify-content: center;
+      padding: 1rem;
+
+      a {
+        color: #0288d1;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.error-message {
+  display: block;
+  margin-bottom: 1rem;
+}

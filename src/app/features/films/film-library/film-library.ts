@@ -1,9 +1,132 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSliderModule } from '@angular/material/slider';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { FilmService } from '../film.service';
+import { FavoriteService } from '../../../core/auth/favorite.service';
+import { AuthService } from '../../../core/auth/auth.service';
+import { Router } from '@angular/router';
+import { FilmSummary } from '../models/film-summary';
+import { DecimalPipe } from '@angular/common';
+import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { MatMomentDateModule } from '@angular/material-moment-adapter';
 
 @Component({
   selector: 'app-film-library',
-  imports: [],
+  imports: [
+    MatCardModule,
+    MatButtonModule,
+    MatIconModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatSliderModule,
+    MatProgressSpinnerModule,
+    MatTooltipModule,
+    ReactiveFormsModule,
+    TranslateModule,
+    FormsModule,
+    DecimalPipe
+  ],
   templateUrl: './film-library.html',
-  styleUrl: './film-library.scss',
+  styleUrl: './film-library.scss'
 })
-export class FilmLibrary {}
+export class FilmLibrary implements OnInit {
+
+  private readonly favoritesService = inject(FavoriteService);
+  private readonly filmsService = inject(FilmService);
+  private readonly translate = inject(TranslateService);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+
+  protected readonly films = signal<FilmSummary[]>([]);
+  protected readonly filteredFilms = signal<FilmSummary[]>([]);
+  protected readonly isLoading = signal(false);
+  protected readonly errorMessage = signal('');
+  protected readonly searchQuery = signal('');
+  protected readonly showFavoritesOnly = signal(false);
+  protected readonly isAuthenticated = computed(() => this.authService.isAuthenticated());
+  protected readonly minVoteAverage = signal<number>(0);
+  protected readonly releaseYear = signal<number>(0);
+
+  protected readonly availableYears = computed(() => {
+    const currentYear = new Date().getFullYear();
+    const years = [];
+    for (let y = currentYear; y >= currentYear - 10; y--) {
+      years.push(y);
+    }
+    return years;
+  });
+
+  ngOnInit(): void {
+    this.loadFilms();
+  }
+
+  private loadFilms(): void {
+    this.isLoading.set(true);
+    this.filmsService.getAllFilms().subscribe({
+      next: (films) => {
+        this.films.set(films);
+        this.applyFilters();
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        this.errorMessage.set(err.error?.message ?? this.translate.instant('FILMS.FAILED_TO_LOAD'));
+        this.isLoading.set(false);
+      }
+    });
+  }
+  
+  protected applyFilters(): void {
+    let result = this.films();
+
+    if (this.searchQuery()) {
+      result = result.filter(f =>
+        f.title.toLowerCase().includes(this.searchQuery().toLowerCase())
+      );
+    }
+
+    if (this.minVoteAverage() > 0) {
+      result = result.filter(f => f.voteAverage >= this.minVoteAverage());
+    }
+
+    if (this.releaseYear() > 0) {
+      result = result.filter(f => f.releaseDate.startsWith(this.releaseYear().toString()));
+    }
+
+    if (this.showFavoritesOnly()) {
+      result = result.filter(f => this.favoritesService.isFavorite(f.id));
+    }
+
+    result = [...result].sort((a, b) => b.voteAverage - a.voteAverage);
+
+    this.filteredFilms.set(result);
+  }
+
+  protected toggleFavorite(film: FilmSummary, event: Event): void {
+    event.stopPropagation();
+    if (!this.isAuthenticated()) return;
+    this.favoritesService.toggleFavorite(film.id);
+  }
+
+  protected isFavorite(id: number): boolean {
+    return this.favoritesService.getFavorites()().includes(id);
+  }
+
+  protected navigateToDetails(id: number): void {
+    if (!this.isAuthenticated()) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    this.router.navigate(['/films', id]);
+  }
+}

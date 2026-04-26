@@ -39,11 +39,16 @@ export class AuthService {
       );
   }
 
+  updateUser(email: string, newPassword: string): Observable<void> {
+  return this.http.put<void>(`${this.apiUrl}/account`, { email, newPassword });
+  }
+
   logout(): void {
     this.tokenService.clearToken();
     this.favoriteService.clearFavorites();
     this.router.navigate(['/films']);
   }
+
   isAuthenticated(): boolean {
     return this.tokenService.hasToken();
   }

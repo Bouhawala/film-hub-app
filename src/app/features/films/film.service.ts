@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
-import { FilmDetails } from "./models/film-details";
+import { FilmDetail } from "./models/film-detail";
 import { FilmSummary } from "./models/film-summary";
 import { environment } from "../../../environments/environment.development";
 
@@ -17,7 +17,7 @@ export class FilmService {
     return this.http.get<FilmSummary[]>(this.apiUrl);
   }
 
-  getFilmById(id: number): Observable<FilmDetails> {
-    return this.http.get<FilmDetails>(`${this.apiUrl}/${id}`);
+  getFilmById(id: number): Observable<FilmDetail> {
+    return this.http.get<FilmDetail>(`${this.apiUrl}/${id}`);
   }
 }

@@ -1,0 +1,62 @@
+{
+  "AUTH": {
+    "SIGN_IN": "Sign In",
+    "SIGN_UP": "Sign Up",
+    "USERNAME": "Username",
+    "PASSWORD": "Password",
+    "EMAIL": "Email",
+    "NEW_PASSWORD": "New Password",
+    "WELCOME_BACK": "Welcome back to FilmHub",
+    "JOIN_TODAY": "Join FilmHub today",
+    "NO_ACCOUNT": "Don't have an account?",
+    "ALREADY_ACCOUNT": "Already have an account?",
+    "USERNAME_REQUIRED": "Username is required",
+    "EMAIL_REQUIRED": "Email is required",
+    "EMAIL_INVALID": "Invalid email format",
+    "PASSWORD_REQUIRED": "Password is required",
+    "PASSWORD_MIN_LENGTH": "Password must be at least 8 characters",
+    "USERNAME_PLACEHOLDER": "Enter your username",
+    "EMAIL_PLACEHOLDER": "Enter your email",
+    "PASSWORD_PLACEHOLDER": "Enter your password",
+    "UNEXPECTED_ERROR": "An unexpected error occurred"
+  },
+  "FILMS": {
+    "SEARCH": "Search films",
+    "SEARCH_PLACEHOLDER": "Search by title...",
+    "MIN_VOTE": "Min vote average",
+    "FAVORITES": "Favorites",
+    "ALL_FILMS": "All Films",
+    "NO_RESULTS": "No results found for the selected criteria",
+    "SIGN_IN_TO_FAVORITE": "You need to sign in to manage favorites",
+    "FROM_DATE": "From date",
+    "TO_DATE": "To date",
+    "RELEASE_YEAR": "Release year",
+    "BACK_TO_FILMS": "Back to Films",
+    "ORIGINAL_TITLE": "Original title",
+    "FAILED_TO_LOAD": "Failed to load films",
+    "FAILED_TO_LOAD_FILM": "Failed to load film"
+  },
+  "SETTINGS": {
+    "TITLE": "Settings",
+    "SUBTITLE": "Update your profile information",
+    "SAVE": "Save Changes",
+    "SUCCESS": "Profile updated successfully!",
+    "EMAIL_PLACEHOLDER": "Enter new email",
+    "PASSWORD_PLACEHOLDER": "Enter new password"
+  },
+  "TOPBAR": {
+    "SIGN_IN": "Sign In",
+    "SIGN_UP": "Sign Up",
+    "SETTINGS": "Settings",
+    "SIGN_OUT": "Sign Out"
+  },
+  "FOOTER": {
+    "POWERED_BY": "Powered by FilmHub"
+  },
+  "COMMON": {
+    "ALL": "All",
+    "LOADING": "Loading...",
+    "ERROR": "An error occurred",
+    "CLOSE": "Close"
+  }
+}

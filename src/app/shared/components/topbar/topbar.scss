@@ -26,6 +26,13 @@ button[mat-button] {
   color: white !important;
 }
 
+button[mat-button] {
+  &:has(span svg) {
+    min-width: 2.5rem;
+    width: 2.5rem;
+  }
+}
+
 button[mat-raised-button] {
   background-color: white !important;
   color: #0288d1 !important;

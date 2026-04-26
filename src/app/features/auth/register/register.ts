@@ -6,8 +6,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-register',
@@ -19,13 +20,14 @@ import { AuthService } from '../../../core/auth/auth.service';
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
-    RouterLink
+    TranslateModule,
   ],
   templateUrl: './register.html',
   styleUrl: './register.scss'
 })
 export class Register {
 
+  private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
 
   protected readonly registerForm = new FormGroup({
@@ -53,5 +55,9 @@ export class Register {
         this.errorMessage.set(err.error?.message ?? 'An unexpected error occurred');
       }
     });
+  }
+
+  protected navigateToLogin(): void {
+    this.router.navigate(['/login']);
   }
 }

@@ -7,35 +7,11 @@ import { Settings } from "./features/settings/settings";
 import { authGuard } from "./core/guards/auth-guard";
 
 export const routes: Routes = [
-  {
-    path: '',
-    redirectTo: 'films',
-    pathMatch: 'full'
-  },
-  {
-    path: 'films',
-    component: FilmLibrary
-  },
-  {
-    path: 'films/:id',
-    component: FilmDetails,
-    canActivate: [authGuard]
-  },
-  {
-    path: 'login',
-    component: Login
-  },
-  {
-    path: 'register',
-    component: Register
-  },
-  {
-    path: 'settings',
-    component: Settings,
-    canActivate: [authGuard]
-  },
-  {
-    path: '**',
-    redirectTo: 'films'
-  }
+  { path: '', redirectTo: 'films', pathMatch: 'full' },
+  { path: 'films', component: FilmLibrary },
+  { path: 'films/:id', component: FilmDetails, canActivate: [authGuard] },
+  { path: 'login', component: Login },
+  { path: 'register', component: Register },
+  { path: 'settings', component: Settings, canActivate: [authGuard] },
+  { path: '**', redirectTo: 'films' }
 ];

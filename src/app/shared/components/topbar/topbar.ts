@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from "@angular/core";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { AuthService } from "../../../core/auth/auth.service";
 import { MatToolbarModule } from "@angular/material/toolbar";
 import { MatButtonModule } from "@angular/material/button";
@@ -31,6 +31,7 @@ export class Topbar {
   private readonly themeService = inject(ThemeService);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly translateService = inject(TranslateService);
+  private readonly router = inject(Router);
 
   protected readonly currentLang = signal('en');
   protected readonly isDarkMode = computed(() => this.themeService.isDarkMode()());
@@ -54,6 +55,10 @@ export class Topbar {
     this.translateService.use(lang);
   }
 
+  protected navigateToFavorites(): void {
+    this.router.navigate(['/films'], { queryParams: { favorites: true } });
+  }
+  
   protected getCurrentLangFlag(): SafeHtml {
     return this.languages.find(l => l.code === this.currentLang())?.flag ?? this.sanitizer.bypassSecurityTrustHtml(GB);
   }

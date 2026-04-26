@@ -80,6 +80,22 @@
   }
 }
 
+.sort-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+
+  button {
+    border-radius: 1.5rem !important;
+    height: 3rem;
+
+    &.active-sort {
+      background-color: #0288d1 !important;
+      color: white !important;
+    }
+  }
+}
+
 .favorites-btn {
   min-width: 8rem;
   height: 3rem;

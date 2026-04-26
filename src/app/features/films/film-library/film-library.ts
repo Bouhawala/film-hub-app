@@ -12,7 +12,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { FilmService } from '../film.service';
 import { FavoriteService } from '../../../core/auth/favorite.service';
 import { AuthService } from '../../../core/auth/auth.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FilmSummary } from '../models/film-summary';
 import { DecimalPipe } from '@angular/common';
 import { MatDatepicker, MatDatepickerModule } from '@angular/material/datepicker';
@@ -46,6 +46,7 @@ export class FilmLibrary implements OnInit {
   private readonly filmsService = inject(FilmService);
   private readonly translate = inject(TranslateService);
   private readonly authService = inject(AuthService);
+  private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
   protected readonly films = signal<FilmSummary[]>([]);
@@ -57,6 +58,10 @@ export class FilmLibrary implements OnInit {
   protected readonly isAuthenticated = computed(() => this.authService.isAuthenticated());
   protected readonly minVoteAverage = signal<number>(0);
   protected readonly releaseYear = signal<number>(0);
+  protected readonly sortByVote = signal(true);
+  protected readonly voteSortAsc = signal(false);
+  protected readonly sortByDate = signal(false);
+  protected readonly dateSortAsc = signal(false);
 
   protected readonly availableYears = computed(() => {
     const currentYear = new Date().getFullYear();
@@ -71,6 +76,13 @@ export class FilmLibrary implements OnInit {
     effect(() => {
       if (!this.authService.isAuthenticated()) {
         this.showFavoritesOnly.set(false);
+        this.applyFilters();
+      }
+    });
+
+    this.route.queryParams.subscribe(params => {
+      if (params['favorites'] === 'true') {
+        this.showFavoritesOnly.set(true);
         this.applyFilters();
       }
     });
@@ -94,10 +106,28 @@ export class FilmLibrary implements OnInit {
       }
     });
   }
-  
+
+  protected toggleVoteSort(): void {
+    if (this.sortByVote()) {
+      this.voteSortAsc.update(v => !v);
+    } else {
+      this.sortByVote.set(true);
+      this.sortByDate.set(false);
+    }
+    this.applyFilters();
+  }
+
+  protected toggleDateSort(): void {
+    if (this.sortByDate()) {
+      this.dateSortAsc.update(v => !v);
+    } else {
+      this.sortByDate.set(true);
+      this.sortByVote.set(false);
+    }
+    this.applyFilters();
+  }
+
   protected applyFilters(): void {
-    console.log('films count:', this.films().length);
-    console.log('minVote:', this.minVoteAverage());
     let result = this.films();
 
     if (this.searchQuery()) {
@@ -107,7 +137,7 @@ export class FilmLibrary implements OnInit {
     }
 
     if (this.minVoteAverage() > 0) {
-      result = result.filter(f => f.vote_average >= this.minVoteAverage());
+      result = result.filter(f => Number(f.vote_average) >= this.minVoteAverage());
     }
 
     if (this.releaseYear() > 0) {
@@ -118,7 +148,19 @@ export class FilmLibrary implements OnInit {
       result = result.filter(f => this.favoritesService.isFavorite(f.id));
     }
 
-    result = [...result].sort((a, b) => b.vote_average - a.vote_average);
+    if (this.sortByVote()) {
+      result = [...result].sort((a, b) =>
+        this.voteSortAsc()
+          ? a.vote_average - b.vote_average
+          : b.vote_average - a.vote_average
+      );
+    } else if (this.sortByDate()) {
+      result = [...result].sort((a, b) =>
+        this.dateSortAsc()
+          ? a.release_date.localeCompare(b.release_date)
+          : b.release_date.localeCompare(a.release_date)
+      );
+    }
 
     this.filteredFilms.set(result);
   }

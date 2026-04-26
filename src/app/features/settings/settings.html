@@ -10,25 +10,42 @@
 
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'AUTH.EMAIL' | translate }}</mat-label>
-          <input matInput formControlName="email" [placeholder]="'SETTINGS.EMAIL_PLACEHOLDER' | translate" />
+          <input matInput formControlName="email"
+            [placeholder]="'SETTINGS.EMAIL_PLACEHOLDER' | translate" />
           <mat-icon matSuffix>email</mat-icon>
-          @if (settingsForm.get('email')?.hasError('email')) {
+          @if (settingsForm.get('email')?.hasError('email') && settingsForm.get('email')?.touched) {
             <mat-error>{{ 'AUTH.EMAIL_INVALID' | translate }}</mat-error>
           }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'AUTH.NEW_PASSWORD' | translate }}</mat-label>
-          <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="newPassword" />
-          <button mat-icon-button matSuffix type="button" (click)="hidePassword.set(!hidePassword())">
+          <input matInput [type]="hidePassword() ? 'password' : 'text'"
+            formControlName="newPassword" />
+          <button mat-icon-button matSuffix type="button"
+            (click)="hidePassword.set(!hidePassword())">
             <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
-          @if (settingsForm.get('newPassword')?.hasError('minlength')) {
+          @if (settingsForm.get('newPassword')?.hasError('minlength') && settingsForm.get('newPassword')?.touched) {
             <mat-error>{{ 'AUTH.PASSWORD_MIN_LENGTH' | translate }}</mat-error>
           }
         </mat-form-field>
 
-        <button mat-raised-button color="primary" type="submit" class="full-width" [disabled]="isLoading()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'SETTINGS.CONFIRM_PASSWORD' | translate }}</mat-label>
+          <input matInput [type]="hideConfirmPassword() ? 'password' : 'text'"
+            formControlName="confirmPassword" />
+          <button mat-icon-button matSuffix type="button"
+            (click)="hideConfirmPassword.set(!hideConfirmPassword())">
+            <mat-icon>{{ hideConfirmPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (settingsForm.get('confirmPassword')?.hasError('passwordMismatch') && settingsForm.get('confirmPassword')?.touched) {
+            <mat-error>{{ 'SETTINGS.PASSWORD_MISMATCH' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit"
+          class="full-width" [disabled]="isLoading()">
           @if (isLoading()) {
             <mat-spinner diameter="20" />
           } @else {

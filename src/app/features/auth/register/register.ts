@@ -6,9 +6,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { TranslateModule } from '@ngx-translate/core';
+import { passwordMatchValidator } from '../../../shared/validators/password-match.validator';
 
 @Component({
   selector: 'app-register',
@@ -20,27 +21,30 @@ import { TranslateModule } from '@ngx-translate/core';
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
-    TranslateModule,
+    TranslateModule
   ],
   templateUrl: './register.html',
   styleUrl: './register.scss'
 })
 export class Register {
 
-  private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
   protected readonly registerForm = new FormGroup({
     username: new FormControl('', [Validators.required]),
     email: new FormControl('', [Validators.required, Validators.email]),
-    password: new FormControl('', [Validators.required, Validators.minLength(8)])
-  });
+    password: new FormControl('', [Validators.required, Validators.minLength(8)]),
+    confirmPassword: new FormControl('', [Validators.required])
+  }, { validators: passwordMatchValidator });
 
   protected readonly isLoading = signal(false);
   protected readonly errorMessage = signal('');
   protected readonly hidePassword = signal(true);
+  protected readonly hideConfirmPassword = signal(true);
 
   protected onSubmit(): void {
+    this.registerForm.markAllAsTouched();
     if (this.registerForm.invalid) return;
 
     this.isLoading.set(true);

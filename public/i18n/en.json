@@ -18,7 +18,9 @@
     "USERNAME_PLACEHOLDER": "Enter your username",
     "EMAIL_PLACEHOLDER": "Enter your email",
     "PASSWORD_PLACEHOLDER": "Enter your password",
-    "UNEXPECTED_ERROR": "An unexpected error occurred"
+    "UNEXPECTED_ERROR": "An unexpected error occurred",
+    "CONFIRM_PASSWORD": "Confirm Password",
+    "PASSWORD_MISMATCH": "Passwords do not match"
   },
   "FILMS": {
     "SEARCH": "Search films",
@@ -27,6 +29,8 @@
     "FAVORITES": "Favorites",
     "NO_RESULTS": "No results found for the selected criteria",
     "SIGN_IN_TO_FAVORITE": "You need to sign in to manage favorites",
+    "SORT_VOTE": "Rating",
+    "SORT_DATE": "Date",
     "RELEASE_YEAR": "Release year",
     "BACK_TO_FILMS": "Back to Films",
     "ORIGINAL_TITLE": "Original title",
@@ -39,9 +43,12 @@
     "SAVE": "Save Changes",
     "SUCCESS": "Profile updated successfully!",
     "EMAIL_PLACEHOLDER": "Enter new email",
-    "PASSWORD_PLACEHOLDER": "Enter new password"
+    "PASSWORD_PLACEHOLDER": "Enter new password",
+    "CONFIRM_PASSWORD": "Confirm Password",
+    "PASSWORD_MISMATCH": "Passwords do not match"
   },
   "TOPBAR": {
+    "FAVORITES": "Favorites",
     "SIGN_IN": "Sign In",
     "SIGN_UP": "Sign Up",
     "SETTINGS": "Settings",

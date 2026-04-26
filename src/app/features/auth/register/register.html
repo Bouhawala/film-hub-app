@@ -10,44 +10,62 @@
 
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'AUTH.USERNAME' | translate }}</mat-label>
-          <input matInput formControlName="username" [placeholder]="'AUTH.USERNAME_PLACEHOLDER' | translate" />
+          <input matInput formControlName="username"
+            [placeholder]="'AUTH.USERNAME_PLACEHOLDER' | translate" />
           <mat-icon matSuffix>person</mat-icon>
-          @if (registerForm.get('username')?.hasError('required')) {
+          @if (registerForm.get('username')?.hasError('required') && registerForm.get('username')?.touched) {
             <mat-error>{{ 'AUTH.USERNAME_REQUIRED' | translate }}</mat-error>
           }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'AUTH.EMAIL' | translate }}</mat-label>
-          <input matInput formControlName="email" [placeholder]="'AUTH.EMAIL_PLACEHOLDER' | translate" />
+          <input matInput formControlName="email"
+            [placeholder]="'AUTH.EMAIL_PLACEHOLDER' | translate" />
           <mat-icon matSuffix>email</mat-icon>
-          @if (registerForm.get('email')?.hasError('required')) {
+          @if (registerForm.get('email')?.hasError('required') && registerForm.get('email')?.touched) {
             <mat-error>{{ 'AUTH.EMAIL_REQUIRED' | translate }}</mat-error>
           }
-          @if (registerForm.get('email')?.hasError('email')) {
+          @if (registerForm.get('email')?.hasError('email') && registerForm.get('email')?.touched) {
             <mat-error>{{ 'AUTH.EMAIL_INVALID' | translate }}</mat-error>
           }
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>{{ 'AUTH.PASSWORD' | translate }}</mat-label>
-          <input matInput [type]="hidePassword() ? 'password' : 'text'" formControlName="password" />
-          <button mat-icon-button matSuffix type="button" (click)="hidePassword.set(!hidePassword())">
+          <input matInput [type]="hidePassword() ? 'password' : 'text'"
+            formControlName="password" />
+          <button mat-icon-button matSuffix type="button"
+            (click)="hidePassword.set(!hidePassword())">
             <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
           </button>
-          @if (registerForm.get('password')?.hasError('required')) {
+          @if (registerForm.get('password')?.hasError('required') && registerForm.get('password')?.touched) {
             <mat-error>{{ 'AUTH.PASSWORD_REQUIRED' | translate }}</mat-error>
           }
-          @if (registerForm.get('password')?.hasError('minlength')) {
+          @if (registerForm.get('password')?.hasError('minlength') && registerForm.get('password')?.touched) {
             <mat-error>{{ 'AUTH.PASSWORD_MIN_LENGTH' | translate }}</mat-error>
           }
         </mat-form-field>
 
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'AUTH.CONFIRM_PASSWORD' | translate }}</mat-label>
+          <input matInput [type]="hideConfirmPassword() ? 'password' : 'text'"
+            formControlName="confirmPassword" />
+          <button mat-icon-button matSuffix type="button"
+            (click)="hideConfirmPassword.set(!hideConfirmPassword())">
+            <mat-icon>{{ hideConfirmPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          @if (registerForm.get('confirmPassword')?.hasError('passwordMismatch') && registerForm.get('confirmPassword')?.touched) {
+            <mat-error>{{ 'AUTH.PASSWORD_MISMATCH' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
         @if (errorMessage()) {
-          <mat-error class="error-message">{{ errorMessage() }}</mat-error>
+          <mat-error>{{ errorMessage() }}</mat-error>
         }
 
-        <button mat-raised-button color="primary" type="submit" class="full-width" [disabled]="isLoading()">
+        <button mat-raised-button color="primary" type="submit"
+          class="full-width" [disabled]="isLoading()">
           @if (isLoading()) {
             <mat-spinner diameter="20" />
           } @else {
@@ -59,7 +77,9 @@
     </mat-card-content>
 
     <mat-card-actions>
-      <p>{{ 'AUTH.ALREADY_ACCOUNT' | translate }} <a (click)="navigateToLogin()">{{ 'AUTH.SIGN_IN' | translate }}</a></p>
+      <p>{{ 'AUTH.ALREADY_ACCOUNT' | translate }}
+        <a (click)="navigateToLogin()">{{ 'AUTH.SIGN_IN' | translate }}</a>
+      </p>
     </mat-card-actions>
   </mat-card>
 </div>

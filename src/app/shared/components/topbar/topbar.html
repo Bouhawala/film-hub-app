@@ -20,6 +20,10 @@
     </button>
 
     <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="navigateToFavorites()">
+        <mat-icon>favorite</mat-icon>
+        {{ 'TOPBAR.FAVORITES' | translate }}
+      </button>
       <button mat-menu-item routerLink="/settings">
         <mat-icon>settings</mat-icon>
         {{ 'TOPBAR.SETTINGS' | translate }}

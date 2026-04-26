@@ -33,20 +33,20 @@
           <div class="film-meta">
             <mat-chip>
               <mat-icon matChipAvatar>star</mat-icon>
-              {{ film()!.voteAverage | number:'1.1-1' }} ({{ film()!.voteCount }} votes)
+              {{ film()!.vote_average | number:'1.1-1' }} ({{ film()!.vote_count }} votes)
             </mat-chip>
             <mat-chip>
               <mat-icon matChipAvatar>calendar_today</mat-icon>
-              {{ film()!.releaseDate }}
+              {{ film()!.release_date }}
             </mat-chip>
             <mat-chip>
               <mat-icon matChipAvatar>language</mat-icon>
-              {{ film()!.originalLanguage | uppercase }}
+              {{ film()!.original_language | uppercase }}
             </mat-chip>
           </div>
 
-          @if (film()!.originalTitle !== film()!.title) {
-            <p class="original-title">{{ 'FILMS.ORIGINAL_TITLE' | translate }}: {{ film()!.originalTitle }}</p>
+          @if (film()!.original_title !== film()!.title) {
+            <p class="original-title">{{ 'FILMS.ORIGINAL_TITLE' | translate }}: {{ film()!.original_title }}</p>
           }
 
           <p class="overview">{{ film()!.overview }}</p>

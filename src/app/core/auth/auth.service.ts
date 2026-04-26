@@ -1,5 +1,5 @@
 import { HttpClient } from "@angular/common/http";
-import { inject, Injectable } from "@angular/core";
+import { inject, Injectable, signal } from "@angular/core";
 import { Router } from "@angular/router";
 import { map, Observable, tap } from "rxjs";
 import { TokenService } from "./token.service";
@@ -17,11 +17,18 @@ export class AuthService {
   private readonly favoriteService = inject(FavoriteService);
   private readonly router = inject(Router);
 
+  private readonly _isAuthenticated = signal(this.tokenService.hasToken());
+
+  isAuthenticated(): boolean {
+    return this._isAuthenticated();
+  }
+
   login(username: string, password: string): Observable<void> {
     return this.http.post<{ token: string }>(`${this.apiUrl}/login`, { username, password })
       .pipe(
         tap(response => {
           this.tokenService.setToken(response.token);
+          this._isAuthenticated.set(true);
           this.router.navigate(['/films']);
         }),
         map(() => void 0)
@@ -33,6 +40,7 @@ export class AuthService {
       .pipe(
         tap(response => {
           this.tokenService.setToken(response.token);
+          this._isAuthenticated.set(true);
           this.router.navigate(['/films']);
         }),
         map(() => void 0)
@@ -40,16 +48,13 @@ export class AuthService {
   }
 
   updateUser(email: string, newPassword: string): Observable<void> {
-  return this.http.put<void>(`${this.apiUrl}/account`, { email, newPassword });
+    return this.http.put<void>(`${this.apiUrl}/account`, { email, newPassword });
   }
 
   logout(): void {
     this.tokenService.clearToken();
     this.favoriteService.clearFavorites();
+    this._isAuthenticated.set(false);
     this.router.navigate(['/films']);
-  }
-
-  isAuthenticated(): boolean {
-    return this.tokenService.hasToken();
   }
 }

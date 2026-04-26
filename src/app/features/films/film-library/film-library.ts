@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -66,6 +66,15 @@ export class FilmLibrary implements OnInit {
     }
     return years;
   });
+
+  constructor() {
+    effect(() => {
+      if (!this.authService.isAuthenticated()) {
+        this.showFavoritesOnly.set(false);
+        this.applyFilters();
+      }
+    });
+  }
 
   ngOnInit(): void {
     this.loadFilms();

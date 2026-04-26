@@ -3,7 +3,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { FilmDetail } from "./models/film-detail";
 import { FilmSummary } from "./models/film-summary";
-import { environment } from "../../../environments/environment.development";
+import { environment } from "../../../environments/environment";
 
 @Injectable({
   providedIn: 'root'

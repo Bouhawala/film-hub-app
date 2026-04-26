@@ -1,22 +1,17 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { Settings } from './settings';
+import { TEST_PROVIDERS } from '../../../test-providers';
 
 describe('Settings', () => {
-  let component: Settings;
-  let fixture: ComponentFixture<Settings>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Settings],
+      providers: TEST_PROVIDERS
     }).compileComponents();
-
-    fixture = TestBed.createComponent(Settings);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(Settings);
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

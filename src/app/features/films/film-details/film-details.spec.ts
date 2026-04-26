@@ -1,22 +1,17 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { FilmDetails } from './film-details';
+import { TEST_PROVIDERS } from '../../../../test-providers';
 
 describe('FilmDetails', () => {
-  let component: FilmDetails;
-  let fixture: ComponentFixture<FilmDetails>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [FilmDetails],
+      providers: TEST_PROVIDERS
     }).compileComponents();
-
-    fixture = TestBed.createComponent(FilmDetails);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(FilmDetails);
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

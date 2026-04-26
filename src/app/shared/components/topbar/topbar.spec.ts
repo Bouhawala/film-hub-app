@@ -1,22 +1,17 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { Topbar } from './topbar';
+import { TEST_PROVIDERS } from '../../../../test-providers';
 
 describe('Topbar', () => {
-  let component: Topbar;
-  let fixture: ComponentFixture<Topbar>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Topbar],
+      providers: TEST_PROVIDERS
     }).compileComponents();
-
-    fixture = TestBed.createComponent(Topbar);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const fixture = TestBed.createComponent(Topbar);
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

@@ -1,6 +1,6 @@
 export interface FilmSummary {
   id: number;
   title: string;
-  releaseDate: string;
-  voteAverage: number;
+  release_date: string;
+  vote_average: number;
 }

@@ -96,6 +96,8 @@ export class FilmLibrary implements OnInit {
   }
   
   protected applyFilters(): void {
+    console.log('films count:', this.films().length);
+    console.log('minVote:', this.minVoteAverage());
     let result = this.films();
 
     if (this.searchQuery()) {
@@ -105,18 +107,18 @@ export class FilmLibrary implements OnInit {
     }
 
     if (this.minVoteAverage() > 0) {
-      result = result.filter(f => f.voteAverage >= this.minVoteAverage());
+      result = result.filter(f => f.vote_average >= this.minVoteAverage());
     }
 
     if (this.releaseYear() > 0) {
-      result = result.filter(f => f.releaseDate.startsWith(this.releaseYear().toString()));
+      result = result.filter(f => f.release_date.startsWith(this.releaseYear().toString()));
     }
 
     if (this.showFavoritesOnly()) {
       result = result.filter(f => this.favoritesService.isFavorite(f.id));
     }
 
-    result = [...result].sort((a, b) => b.voteAverage - a.voteAverage);
+    result = [...result].sort((a, b) => b.vote_average - a.vote_average);
 
     this.filteredFilms.set(result);
   }
@@ -137,5 +139,16 @@ export class FilmLibrary implements OnInit {
       return;
     }
     this.router.navigate(['/films', id]);
+  }
+
+  protected onVoteChange(value: number): void {
+    this.minVoteAverage.set(value);
+    this.applyFilters();
+  }
+
+  protected onFavoritesClick(): void {
+    if (!this.isAuthenticated()) return;
+    this.showFavoritesOnly.set(true);
+    this.applyFilters();
   }
 }

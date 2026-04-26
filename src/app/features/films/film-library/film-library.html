@@ -21,28 +21,30 @@
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-    <mat-label>{{ 'FILMS.RELEASE_YEAR' | translate }}</mat-label>
-    <mat-select [ngModel]="releaseYear()" 
+      <mat-label>{{ 'FILMS.RELEASE_YEAR' | translate }}</mat-label>
+      <mat-select [ngModel]="releaseYear()"
         (ngModelChange)="releaseYear.set($event); applyFilters()">
         <mat-option [value]="0">{{ 'COMMON.ALL' | translate }}</mat-option>
         @for (year of availableYears(); track year) {
-        <mat-option [value]="year">{{ year }}</mat-option>
+          <mat-option [value]="year">{{ year }}</mat-option>
         }
-    </mat-select>
+      </mat-select>
     </mat-form-field>
 
     @if (showFavoritesOnly()) {
-    <button mat-raised-button color="primary" class="favorites-btn"
-        (click)="showFavoritesOnly.set(false); applyFilters()">
+      <button mat-raised-button color="primary" class="favorites-btn"
+        (click)="showFavoritesOnly.set(false); applyFilters()"
+        [matTooltip]="!isAuthenticated() ? ('FILMS.SIGN_IN_TO_FAVORITE' | translate) : ''">
         <mat-icon>favorite</mat-icon>
         {{ 'FILMS.FAVORITES' | translate }}
-    </button>
+      </button>
     } @else {
-    <button mat-stroked-button class="favorites-btn"
-        (click)="showFavoritesOnly.set(true); applyFilters()">
+      <button mat-stroked-button class="favorites-btn"
+        (click)="onFavoritesClick()"
+        [matTooltip]="!isAuthenticated() ? ('FILMS.SIGN_IN_TO_FAVORITE' | translate) : ''">
         <mat-icon>favorite</mat-icon>
         {{ 'FILMS.FAVORITES' | translate }}
-    </button>
+      </button>
     }
   </div>
 
@@ -66,17 +68,18 @@
         <mat-card class="film-card" (click)="navigateToDetails(film.id)">
           <mat-card-header>
             <mat-card-title>{{ film.title }}</mat-card-title>
-            <mat-card-subtitle>{{ film.releaseDate }}</mat-card-subtitle>
+            <mat-card-subtitle>{{ film.release_date }}</mat-card-subtitle>
           </mat-card-header>
 
           <mat-card-content>
             <div class="film-rating">
               <mat-icon>star</mat-icon>
-              <span>{{ film.voteAverage | number:'1.1-1' }}</span>
+              <span>{{ film.vote_average | number:'1.1-1' }}</span>
             </div>
           </mat-card-content>
 
           <mat-card-actions>
+            <span class="film-emoji">🎬</span>
             @if (isAuthenticated()) {
               <button mat-icon-button (click)="toggleFavorite(film, $event)">
                 <mat-icon [color]="isFavorite(film.id) ? 'warn' : ''">

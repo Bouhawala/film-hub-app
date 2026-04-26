@@ -16,6 +16,9 @@ export class Footer {
 
   constructor() {
     this.http.get<any>(`${environment.apiUrl}/actuator/info`)
-      .subscribe(info => this.version.set(info.app.version));
+      .subscribe(info => {
+        console.log('info:', info);
+        this.version.set(info.app?.version ?? '');
+    });
   }
 }

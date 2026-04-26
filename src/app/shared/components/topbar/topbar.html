@@ -1,5 +1,8 @@
 <mat-toolbar color="primary">
-  <span class="logo" routerLink="/films">🎬 FilmHub</span>
+  <span class="logo" routerLink="/films">
+    <img src="assets/logo_FilmHub_black.png" alt="FilmHub" height="32" />
+    FilmHub
+  </span>
 
   <span class="spacer"></span>
 
@@ -11,8 +14,9 @@
     <button mat-button routerLink="/register">{{ 'TOPBAR.SIGN_UP' | translate }}</button>
     <button mat-raised-button routerLink="/login">{{ 'TOPBAR.SIGN_IN' | translate }}</button>
   } @else {
-    <button mat-icon-button [matMenuTriggerFor]="menu">
+    <button mat-button [matMenuTriggerFor]="menu">
       <mat-icon>account_circle</mat-icon>
+      {{ username() }}
     </button>
 
     <mat-menu #menu="matMenu">

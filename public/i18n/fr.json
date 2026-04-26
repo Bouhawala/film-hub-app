@@ -15,6 +15,9 @@
     "EMAIL_INVALID": "Format d'email invalide",
     "PASSWORD_REQUIRED": "Mot de passe requis",
     "PASSWORD_MIN_LENGTH": "Le mot de passe doit contenir au moins 8 caractères",
+    "USERNAME_PLACEHOLDER": "Entrez votre nom d'utilisateur",
+    "EMAIL_PLACEHOLDER": "Entrez votre email",
+    "PASSWORD_PLACEHOLDER": "Entrez votre mot de passe",
     "UNEXPECTED_ERROR": "Une erreur inattendue s'est produite"
   },
   "FILMS": {
@@ -22,7 +25,6 @@
     "SEARCH_PLACEHOLDER": "Rechercher par titre...",
     "MIN_VOTE": "Note minimale",
     "FAVORITES": "Favoris",
-    "ALL_FILMS": "Tous les films",
     "NO_RESULTS": "Aucun résultat trouvé",
     "SIGN_IN_TO_FAVORITE": "Connectez-vous pour gérer vos favoris",
     "RELEASE_YEAR": "Année de sortie",
@@ -35,7 +37,9 @@
     "TITLE": "Paramètres",
     "SUBTITLE": "Mettre à jour votre profil",
     "SAVE": "Sauvegarder",
-    "SUCCESS": "Profil mis à jour avec succès!"
+    "SUCCESS": "Profil mis à jour avec succès!",
+    "EMAIL_PLACEHOLDER": "Entrez un nouvel email",
+    "PASSWORD_PLACEHOLDER": "Entrez un nouveau mot de passe"
   },
   "TOPBAR": {
     "SIGN_IN": "Se connecter",
@@ -48,6 +52,8 @@
   },
   "COMMON": {
     "ALL": "Tous",
+    "LOADING": "Chargement...",
+    "ERROR": "Une erreur s'est produite",
     "CLOSE": "Fermer"
   }
 }

@@ -9,6 +9,7 @@ import { ThemeService } from "../../../core/theme/theme.service";
 import { TranslateModule, TranslateService } from "@ngx-translate/core";
 import { GB, DE, FR } from 'country-flag-icons/string/3x2';
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
+import { TokenService } from "../../../core/auth/token.service";
 
 @Component({
   selector: 'app-topbar',
@@ -26,6 +27,7 @@ import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 export class Topbar {
 
   private readonly authService = inject(AuthService);
+  private readonly tokenService = inject(TokenService);
   private readonly themeService = inject(ThemeService);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly translateService = inject(TranslateService);
@@ -38,6 +40,10 @@ export class Topbar {
     { code: 'de', flag: this.sanitizer.bypassSecurityTrustHtml(DE), label: 'Deutsch' },
     { code: 'fr', flag: this.sanitizer.bypassSecurityTrustHtml(FR), label: 'Français' }
   ];
+
+  protected readonly username = computed(() => 
+    this.tokenService.getUsername()
+  );
 
   protected toggleTheme(): void {
     this.themeService.toggleTheme();

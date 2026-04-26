@@ -17,7 +17,7 @@ export class AuthService {
   private readonly favoriteService = inject(FavoriteService);
   private readonly router = inject(Router);
 
-  private readonly _isAuthenticated = signal(this.tokenService.hasToken());
+  private readonly _isAuthenticated = signal(this.tokenService.isTokenValid());
 
   isAuthenticated(): boolean {
     return this._isAuthenticated();
@@ -49,6 +49,12 @@ export class AuthService {
 
   updateUser(email: string, newPassword: string): Observable<void> {
     return this.http.put<void>(`${this.apiUrl}/account`, { email, newPassword });
+  }
+
+  clearExpiredSession(): void {
+    this.tokenService.clearToken();
+    this.favoriteService.clearFavorites();
+    this._isAuthenticated.set(false);
   }
 
   logout(): void {

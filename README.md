@@ -2,6 +2,13 @@
 
 A modern Angular frontend application for browsing films, managing favorites, and personalizing your experience.
 
+## 🌍 Live Demo
+
+| Service | URL |
+|---------|-----|
+| **Frontend** | https://film-hub-app.netlify.app |
+| **Backend API** | https://film-hub-api-xnp0.onrender.com |
+
 ## 🏗️ Architecture
 
 ```

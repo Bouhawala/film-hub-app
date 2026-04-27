@@ -10,6 +10,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { AuthService } from '../../core/auth/auth.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { passwordMatchValidator } from '../../shared/validators/password-match.validator';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-settings',
@@ -32,6 +33,7 @@ export class Settings {
   private readonly authService = inject(AuthService);
   private readonly snackBar = inject(MatSnackBar);
   private readonly translate = inject(TranslateService);
+  private readonly router = inject(Router);
 
   protected readonly isLoading = signal(false);
   protected readonly hidePassword = signal(true);
@@ -58,6 +60,7 @@ export class Settings {
           this.translate.instant('COMMON.CLOSE'),
           { duration: 3000, panelClass: 'success-snackbar' }
         );
+        this.router.navigate(['/films']);
       },
       error: (err) => {
         this.isLoading.set(false);

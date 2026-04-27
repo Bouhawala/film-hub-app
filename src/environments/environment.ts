@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://your-prod-url.com'
+  apiUrl: 'https://film-hub-api-xnp0.onrender.com'
 };

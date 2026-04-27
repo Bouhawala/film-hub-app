@@ -1,0 +1,11 @@
+ pages:
+  image: node:20
+  script:
+    - npm install
+    - npm run build
+    - cp -r dist/film-hub-app/browser public
+  artifacts:
+    paths:
+      - public
+  only:
+    - feature/angular-core
